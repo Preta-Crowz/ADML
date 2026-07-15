@@ -1,6 +1,6 @@
-import { DC } from "../constants";
-
-import { DimensionState } from "./dimension";
+import { DC } from "@/core/constants";
+import { DimensionState } from "@/core/dimensions/dimension";
+import LoadableObject from "../../../modloader/loadable-object";
 
 // Multiplier applied to all Antimatter Dimensions, regardless of tier. This is cached using a Lazy
 // and invalidated every update.
@@ -331,7 +331,8 @@ export function buyMaxDimension(tier, bulk = Infinity) {
   dimension.currencyAmount = dimension.currencyAmount.minus(Decimal.pow10(maxBought.logPrice));
 }
 
-class AntimatterDimensionState extends DimensionState {
+export class AntimatterDimensionState extends DimensionState {
+
   constructor(tier) {
     super(() => player.dimensions.antimatter, tier);
     const BASE_COSTS = [null, 10, 100, 1e4, 1e6, 1e9, 1e13, 1e18, 1e24];
@@ -608,26 +609,27 @@ class AntimatterDimensionState extends DimensionState {
  * @param {number} tier
  * @return {AntimatterDimensionState}
  */
-export const AntimatterDimension = AntimatterDimensionState.createAccessor();
+export const AntimatterDimension = AntimatterDimensionState.createAccessor("AntimatterDimension");
 
-export const AntimatterDimensions = {
+export const AntimatterDimensions = new class AntimatterDimensionsHelper extends LoadableObject {
+  name = "AntimatterDimensions";
   /**
    * @type {AntimatterDimensionState[]}
    */
-  all: AntimatterDimension.index.compact(),
+  all = AntimatterDimension.index.compact();
 
   reset() {
     for (const dimension of AntimatterDimensions.all) {
       dimension.reset();
     }
     GameCache.dimensionMultDecrease.invalidate();
-  },
+  };
 
   resetAmountUpToTier(maxTier) {
     for (const dimension of AntimatterDimensions.all.slice(0, maxTier)) {
       dimension.resetAmount();
     }
-  },
+  };
 
   get buyTenMultiplier() {
     if (NormalChallenge(7).isRunning) return DC.D2.min(1 + DimBoost.totalBoosts / 5);
@@ -646,7 +648,7 @@ export const AntimatterDimensions = {
     mult = mult.pow(ImaginaryUpgrade(14).effectOrDefault(1));
 
     return mult;
-  },
+  };
 
   tick(diff) {
     // Stop producing antimatter at Big Crunch goal because all the game elements
@@ -672,5 +674,5 @@ export const AntimatterDimensions = {
     }
     // Production may overshoot the goal on the final tick of the challenge
     if (hasBigCrunchGoal) Currency.antimatter.dropTo(Player.infinityGoal);
-  }
+  };
 };
