@@ -58,7 +58,7 @@ export * from "./glyphs/auto-glyph-processor";
 export * from "./time";
 export * from "./tickspeed";
 
-export * from "./dimensions/antimatter-dimension";
+// export * from "../modular/generator/antimatter/antimatter-dimension";
 export * from "./dimensions/infinity-dimension";
 export * from "./dimensions/time-dimension";
 

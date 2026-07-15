@@ -1,0 +1,1 @@
+export default class LoadableObject {} // this is dummy object to make sure object should be loaded.

@@ -11,6 +11,10 @@ import { supportedBrowsers } from "./supported-browsers";
 
 import Payments from "./core/payments";
 
+import { adml_temporary_load_vanilla_mods } from "@/modloader";
+
+adml_temporary_load_vanilla_mods();
+
 if (GlobalErrorHandler.handled) {
   throw new Error("Initialization failed");
 }
