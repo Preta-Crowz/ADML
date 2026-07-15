@@ -104,6 +104,8 @@ MathOperations.decimal = new class DecimalMathOperations extends MathOperations 
  * @abstract
  */
 export class Currency {
+  name = null;
+
   /**
    * @abstract
    */
