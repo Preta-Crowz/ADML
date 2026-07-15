@@ -1,4 +1,6 @@
 export class DimensionState {
+  static name = null;
+
   constructor(getData, tier) {
     this._tier = tier;
     this._getData = getData;
@@ -46,10 +48,11 @@ export class DimensionState {
 
   static get dimensionCount() { return 8; }
 
-  static createAccessor() {
+  static createAccessor(name) {
     const index = Array.range(1, this.dimensionCount).map(tier => new this(tier));
     index.unshift(null);
     const accessor = tier => index[tier];
+    Object.defineProperty(accessor, 'name', {value: name, writable: false});
     accessor.index = index;
     return accessor;
   }
